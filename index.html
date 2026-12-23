@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flip Card Memory Game</title>
+    <meta name="description" content="A memory game: flip two cards at a time and find all the matching pairs." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="top">
+        <h1>Flip Card Memory Game</h1>
+        <p class="lead">Flip two cards at a time. Find every matching pair in as few moves as you can.</p>
+      </header>
+
+      <section class="panel" aria-label="Game controls">
+        <div class="levels" role="group" aria-label="Difficulty">
+          <button type="button" class="level" data-pairs="6">Easy</button>
+          <button type="button" class="level is-active" data-pairs="8">Medium</button>
+          <button type="button" class="level" data-pairs="12">Hard</button>
+        </div>
+        <dl class="stats">
+          <div><dt>Moves</dt><dd id="moves">0</dd></div>
+          <div><dt>Time</dt><dd id="time">00:00</dd></div>
+          <div><dt>Pairs</dt><dd id="pairs">0 / 8</dd></div>
+          <div><dt>Best</dt><dd id="best">-</dd></div>
+        </dl>
+        <button type="button" id="restart" class="restart">Restart</button>
+      </section>
+
+      <section id="board" class="board" aria-label="Game board"></section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <dialog id="win" class="win">
+      <h2>You found them all!</h2>
+      <p id="win-text"></p>
+      <button type="button" id="play-again" class="restart">Play again</button>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
